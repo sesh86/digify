@@ -21,6 +21,10 @@
             --white: #ffffff;
             --light-grey: #f0f0f5;
             --text-dark: #222;
+
+            /* FIX: Increased Header Height Estimate for Large Logo on Desktop */
+            --header-height: 120px;
+            --mobile-header-height: 100px;
         }
 
         /* === GLOBAL STYLING & FULL-PAGE SCROLL === */
@@ -33,7 +37,6 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            /* Clean, modern font */
             line-height: 1.6;
             color: var(--text-dark);
             background-color: var(--white);
@@ -68,76 +71,95 @@
             color: var(--accent-teal);
         }
 
-        /* === TOP BAR (Logo + Contact Links) === */
+        /* === TOP BAR (Fixed Header) === */
         .top-bar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            padding: 15px 5%;
+            background: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            padding: 10px 5%;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .logo-space {
-            font-size: 1.8em;
+        /* --- 1. Logo & Text Group (Left Side) --- */
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-image {
+            max-height: 100px;
+            /* Enforce 100px maximum height for the logo */
+            width: auto;
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2em;
             font-weight: 900;
             color: var(--primary-navy);
-            width: 150px;
-            height: 40px;
-            text-align: left;
-            line-height: 40px;
+            line-height: 1;
+        }
+
+        /* --- 2. Contact Links (Right Side) --- */
+        .contact-links {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
         .contact-links a {
             text-decoration: none;
             color: var(--primary-navy);
-            margin-left: 20px;
-            font-weight: 600;
-            padding: 5px 10px;
-            border: 2px solid transparent;
+            padding: 8px 10px;
             border-radius: 5px;
-            display: inline-flex;
+            display: flex;
             align-items: center;
+            font-weight: 600;
         }
 
-        .contact-links a:hover {
-            border-color: var(--accent-teal);
+        /* WhatsApp Link Styling */
+        .whatsapp-link {
+            background-color: var(--whatsapp-green);
+            color: var(--white) !important;
+            border-radius: 40px;
+            padding: 10px 15px;
+        }
+
+        .whatsapp-link:hover {
+            background-color: #1DA851;
+        }
+
+        /* Icon size */
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 5px;
+        }
+
+        /* Email Link Hover */
+        .email-link:hover {
             color: var(--accent-teal);
         }
 
-        /* WHATSAPP BUTTON STYLING */
-        .whatsapp-button {
-            background-color: var(--whatsapp-green);
-            color: var(--white) !important;
-            padding: 8px 15px;
-            border-radius: 40px;
-            font-weight: 700;
-            border: none;
-        }
-
-        .whatsapp-button:hover {
-            background-color: #1DA851;
-            color: var(--white) !important;
-            transform: scale(1.05);
-        }
-
-        .contact-icon {
-            width: 18px;
-            height: 18px;
-            margin-right: 8px;
-            vertical-align: middle;
-        }
-
-        /* HERO SECTION */
+        /* === 1. HERO SECTION (NAVY BACKGROUND) === */
         #hero {
             background: linear-gradient(135deg, var(--primary-navy) 0%, #1a3c6d 100%);
             color: var(--white);
             text-align: left;
+
+            /* FIX: Add top padding equal to the calculated header height */
+            padding-top: var(--header-height);
+
+            /* FIX: Adjust the section height to fit exactly below the fixed header */
+            height: calc(100vh - var(--header-height));
         }
 
         #hero h1 {
@@ -145,6 +167,7 @@
             line-height: 1.1;
             color: var(--white);
             font-weight: 900;
+            margin-bottom: 20px;
         }
 
         #hero .subtitle {
@@ -155,7 +178,7 @@
             max-width: 900px;
         }
 
-        /* CONTENT SECTIONS */
+        /* === REST OF CONTENT SECTIONS === */
         .content-section:nth-child(even) {
             background-color: var(--light-grey);
         }
@@ -245,8 +268,48 @@
             text-align: center;
         }
 
-        /* MEDIA QUERIES (Responsiveness) */
+        /* === MEDIA QUERIES (Mobile Responsiveness) === */
         @media (max-width: 768px) {
+
+            /* Header Adjustment for Mobile */
+            .top-bar {
+                flex-direction: column;
+                align-items: center;
+                padding: 10px 5%;
+            }
+
+            /* Logo Group Adjustment for Mobile */
+            .logo-group {
+                margin-bottom: 10px;
+            }
+
+            .logo-image {
+                max-height: 50px;
+                /* Reduced logo size */
+            }
+
+            .logo-text {
+                font-size: 1.5em;
+            }
+
+            /* Fix for cropped HERO section on mobile */
+            #hero {
+                /* Use the mobile header height variable */
+                padding-top: var(--mobile-header-height);
+                height: calc(100vh - var(--mobile-header-height));
+            }
+
+            /* Rest of mobile adjustments */
+            .contact-links {
+                gap: 10px;
+            }
+
+            .whatsapp-link,
+            .email-link {
+                padding: 8px 10px;
+                font-size: 0.9em;
+            }
+
             #hero h1 {
                 font-size: 2.5em;
             }
@@ -254,19 +317,6 @@
             .content-section h2,
             #contact h2 {
                 font-size: 2em;
-            }
-
-            .contact-details {
-                font-size: 1.2em;
-            }
-
-            .top-bar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .contact-links {
-                margin-top: 10px;
             }
 
             .content-box {
@@ -283,12 +333,14 @@
 <body>
 
     <header class="top-bar">
-        <div class="logo-space">
-            <img src="/path/to/your/digify_logo.png" alt="DigiFy Logo" style="max-height: 40px; width: auto;">
+        <div class="logo-group">
+            <img src="digifylogo.png" alt="DigiFy Logo" class="logo-image" />
+            <span class="logo-text">DigiFy</span>
         </div>
 
         <nav class="contact-links">
-            <a href="https://wa.me/919884343492" target="_blank" class="whatsapp-button">
+
+            <a href="https://wa.me/919884343492" target="_blank" class="whatsapp-link">
                 <svg class="contact-icon" style="fill: currentColor" viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -313,7 +365,7 @@
             <h1>Your Digital Presence Built <span class="highlight">From The Code Up</span>.</h1>
             <p class="subtitle">As a full-stack developer and founder, DigiFy guarantees technically flawless, high-ROI
                 growth solutions that are built to scale and powered by <strong>data fidelity</strong>.</p>
-            <a href="https://wa.me/919884343492" target="_blank" class="whatsapp-button" style="font-size: 1.2em;">
+            <a href="https://wa.me/919884343492" target="_blank" class="whatsapp-link" style="font-size: 1.2em;">
                 <svg class="contact-icon" style="fill: currentColor" viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg">
                     <path
