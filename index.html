@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiFy.media | Full-Stack Digital Marketing</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* COLOR PALETTE */
+        :root {
+            --primary-navy: #001F5C;
+            /* Dark Navy Blue */
+            --accent-teal: #00bcd4;
+            /* Teal/Cyan for Digital Look */
+            --whatsapp-green: #25D366;
+            /* Standard WhatsApp Green */
+            --white: #ffffff;
+            --light-grey: #f0f0f5;
+            --text-dark: #222;
+        }
+
+        /* === GLOBAL STYLING & FULL-PAGE SCROLL === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.4s ease-in-out;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Clean, modern font */
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+        }
+
+        /* Set all major sections to fill the viewport (Full-Screen Snap) */
+        section {
+            padding: 100px 8%;
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            scroll-snap-align: start;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-navy);
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--accent-teal);
+        }
+
+        /* === TOP BAR (Logo + Contact Links) === */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-space {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--primary-navy);
+            width: 150px;
+            height: 40px;
+            text-align: left;
+            line-height: 40px;
+        }
+
+        .contact-links a {
+            text-decoration: none;
+            color: var(--primary-navy);
+            margin-left: 20px;
+            font-weight: 600;
+            padding: 5px 10px;
+            border: 2px solid transparent;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .contact-links a:hover {
+            border-color: var(--accent-teal);
+            color: var(--accent-teal);
+        }
+
+        /* WHATSAPP BUTTON STYLING */
+        .whatsapp-button {
+            background-color: var(--whatsapp-green);
+            color: var(--white) !important;
+            padding: 8px 15px;
+            border-radius: 40px;
+            font-weight: 700;
+            border: none;
+        }
+
+        .whatsapp-button:hover {
+            background-color: #1DA851;
+            color: var(--white) !important;
+            transform: scale(1.05);
+        }
+
+        .contact-icon {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        /* HERO SECTION */
+        #hero {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, #1a3c6d 100%);
+            color: var(--white);
+            text-align: left;
+        }
+
+        #hero h1 {
+            font-size: 3.5em;
+            line-height: 1.1;
+            color: var(--white);
+            font-weight: 900;
+        }
+
+        #hero .subtitle {
+            font-size: 1.2em;
+            font-weight: 400;
+            color: var(--light-grey);
+            margin-bottom: 30px;
+            max-width: 900px;
+        }
+
+        /* CONTENT SECTIONS */
+        .content-section:nth-child(even) {
+            background-color: var(--light-grey);
+        }
+
+        .content-section:nth-child(odd) {
+            background-color: var(--white);
+        }
+
+        .content-section h2 {
+            font-size: 2.5em;
+            border-bottom: 3px solid var(--accent-teal);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .content-box {
+            max-width: 900px;
+            margin-top: 40px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            display: flex;
+            flex-direction: row;
+            gap: 40px;
+            align-items: center;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        .text-content {
+            flex: 2;
+        }
+
+        .image-placeholder {
+            flex: 1;
+            max-width: 300px;
+            min-width: 200px;
+            height: 200px;
+            background-color: var(--primary-navy);
+            border: 4px solid var(--accent-teal);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-size: 0.9em;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .content-section:nth-child(odd) .content-box {
+            flex-direction: row-reverse;
+        }
+
+        /* CONTACT SECTION */
+        #contact {
+            background-color: var(--primary-navy);
+            color: var(--white);
+        }
+
+        #contact h2 {
+            color: var(--accent-teal);
+            font-size: 3em;
+        }
+
+        .contact-details {
+            margin-top: 40px;
+            font-size: 1.6em;
+            font-weight: 600;
+        }
+
+        .contact-details a {
+            color: var(--accent-teal);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-details p {
+            font-weight: 400;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: var(--primary-navy);
+            color: var(--light-grey);
+            padding: 15px 5%;
+            font-size: 0.8em;
+            text-align: center;
+        }
+
+        /* MEDIA QUERIES (Responsiveness) */
+        @media (max-width: 768px) {
+            #hero h1 {
+                font-size: 2.5em;
+            }
+
+            .content-section h2,
+            #contact h2 {
+                font-size: 2em;
+            }
+
+            .contact-details {
+                font-size: 1.2em;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-links {
+                margin-top: 10px;
+            }
+
+            .content-box {
+                flex-direction: column;
+            }
+
+            .content-section:nth-child(odd) .content-box {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <div class="logo-space">
+            <img src="/path/to/your/digify_logo.png" alt="DigiFy Logo" style="max-height: 40px; width: auto;">
+        </div>
+
+        <nav class="contact-links">
+            <a href="https://wa.me/919884343492" target="_blank" class="whatsapp-button">
+                <svg class="contact-icon" style="fill: currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12.04 2C6.51 2 2.01 6.51 2.01 12.04C2.01 14.16 2.7 16.14 3.86 17.78L2.01 22.01L6.37 20.21C7.94 21.31 9.92 22.04 12.04 22.04C17.57 22.04 22.04 17.57 22.04 12.04C22.04 6.51 17.57 2 12.04 2ZM17.15 15.65C17.06 15.86 16.79 16.14 16.49 16.24C16.19 16.35 15.84 16.4 15.48 16.27C15.13 16.15 14.28 15.79 13.93 15.67C13.57 15.54 13.31 15.49 13.05 15.84C12.8 16.2 11.96 16.92 11.46 17.17C10.96 17.41 10.55 17.54 10.14 17.41C9.74 17.29 8.92 16.99 8.24 15.94C7.57 14.88 7.37 13.59 7.65 13.12C7.88 12.75 8.28 12.49 8.45 12.23C8.62 11.97 8.8 11.72 8.97 11.46C9.14 11.2 9.06 11.04 8.89 10.88C8.72 10.72 8.36 10.26 8.2 9.9C8.05 9.54 7.9 9.3 7.75 9.16C7.59 9.02 7.43 8.94 7.26 8.94C7.09 8.94 6.84 8.94 6.57 9.3C6.29 9.67 5.62 10.37 5.62 11.67C5.62 12.96 6.59 14.2 6.72 14.4C6.86 14.59 8.8 17.7 11.9 19C14.78 20.18 15.36 20.16 16.03 19.99C16.71 19.81 17.92 19.17 18.17 18.46C18.43 17.74 18.43 17.16 18.34 17.07C18.25 16.99 17.3 16.63 17.15 16.49C17.0 16.34 16.92 16.13 17.15 15.65Z" />
+                </svg>
+                WhatsApp Sesh
+            </a>
+
+            <a href="mailto:sesh@digify.media" class="email-link">
+                <svg class="contact-icon" style="fill: currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5h16zm0 14H4V8l8 5 8-5v12z" />
+                </svg>
+                sesh@digify.media
+            </a>
+        </nav>
+    </header>
+
+    <section id="hero">
+        <div style="max-width: 900px; text-align: left;">
+            <h1>Your Digital Presence Built <span class="highlight">From The Code Up</span>.</h1>
+            <p class="subtitle">As a full-stack developer and founder, DigiFy guarantees technically flawless, high-ROI
+                growth solutions that are built to scale and powered by <strong>data fidelity</strong>.</p>
+            <a href="https://wa.me/919884343492" target="_blank" class="whatsapp-button" style="font-size: 1.2em;">
+                <svg class="contact-icon" style="fill: currentColor" viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12.04 2C6.51 2 2.01 6.51 2.01 12.04C2.01 14.16 2.7 16.14 3.86 17.78L2.01 22.01L6.37 20.21C7.94 21.31 9.92 22.04 12.04 22.04C17.57 22.04 22.04 17.57 22.04 12.04C22.04 6.51 17.57 2 12.04 2ZM17.15 15.65C17.06 15.86 16.79 16.14 16.49 16.24C16.19 16.35 15.84 16.4 15.48 16.27C15.13 16.15 14.28 15.79 13.93 15.67C13.57 15.54 13.31 15.49 13.05 15.84C12.8 16.2 11.96 16.92 11.46 17.17C10.96 17.41 10.55 17.54 10.14 17.41C9.74 17.29 8.92 16.99 8.24 15.94C7.57 14.88 7.37 13.59 7.65 13.12C7.88 12.75 8.28 12.49 8.45 12.23C8.62 11.97 8.8 11.72 8.97 11.46C9.14 11.2 9.06 11.04 8.89 10.88C8.72 10.72 8.36 10.26 8.2 9.9C8.05 9.54 7.9 9.3 7.75 9.16C7.59 9.02 7.43 8.94 7.26 8.94C7.09 8.94 6.84 8.94 6.57 9.3C6.29 9.67 5.62 10.37 5.62 11.67C5.62 12.96 6.59 14.2 6.72 14.4C6.86 14.59 8.8 17.7 11.9 19C14.78 20.18 15.36 20.16 16.03 19.99C16.71 19.81 17.92 19.17 18.17 18.46C18.43 17.74 18.43 17.16 18.34 17.07C18.25 16.99 17.3 16.63 17.15 16.49C17.0 16.34 16.92 16.13 17.15 15.65Z" />
+                </svg>
+                START GROWING NOW
+            </a>
+        </div>
+    </section>
+
+    <section id="webdev" class="content-section">
+        <h2>Custom Web <span class="highlight">Development</span></h2>
+        <div class="content-box">
+            <div class="text-content">
+                <p>We don't rely on generic templates. We <strong>engineer high-speed, secure, and fully
+                        conversion-optimized websites and applications from scratch</strong>. As a developer, I focus on
+                    clean code and robust architecture, ensuring your digital storefront is a powerful sales engine
+                    designed for <strong>peak performance on all devices</strong>.</p>
+                <p style="margin-top: 15px;">We build the foundation right, so your marketing always wins.</p>
+            </div>
+            <div class="image-placeholder">
+
+                [Image of responsive website wireframe]
+            </div>
+        </div>
+    </section>
+
+    <section id="seo" class="content-section">
+        <h2>Technical <span class="highlight">SEO & Audit</span></h2>
+        <div class="content-box">
+            <div class="text-content">
+                <p>This is where our <strong>full-stack advantage</strong> shines. Before touching content, we perform
+                    <strong>deep code-level audits</strong> to fix Core Web Vitals, site structure, and server issues.
+                    We eliminate technical roadblocks that prevent Google from ranking your site, translating into
+                    <strong>faster organic growth and higher visibility</strong>.</p>
+                <p style="margin-top: 15px;">Fix the code, win the search.</p>
+            </div>
+            <div class="image-placeholder"></div>
+        </div>
+    </section>
+
+    <section id="ads" class="content-section">
+        <h2>Digital <span class="highlight">Ad Campaigns</span></h2>
+        <div class="content-box">
+            <div class="text-content">
+                <p>We run <strong>precise, data-driven paid advertising (PPC)</strong> campaigns across platforms like
+                    Google, Meta, and LinkedIn. Our campaigns are built on accurate funnel tracking (data fidelity),
+                    ensuring every dollar spent is focused on <strong>immediate lead generation and measurable
+                        profitability</strong>. We cut the waste and scale the results.</p>
+                <p style="margin-top: 15px;">Spend smarter, not just more.</p>
+            </div>
+            <div class="image-placeholder"></div>
+        </div>
+    </section>
+
+    <section id="social" class="content-section">
+        <h2>Social <span class="highlight">Media Marketing</span></h2>
+        <div class="content-box">
+            <div class="text-content">
+                <p>We move beyond vanity metrics. Our strategies <strong>integrate social engagement directly with your
+                        web conversions</strong>. We create targeted content that drives interested users back to your
+                    optimized website, ensuring your social activity directly contributes to <strong>your bottom line
+                        and brand growth</strong>.</p>
+                <p style="margin-top: 15px;">Engage the audience, drive the sale.</p>
+            </div>
+            <div class="image-placeholder"></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Ready to <span class="highlight">Connect?</span></h2>
+        <div class="contact-details">
+            <p>Call Sesh Directly: <a href="tel:9884343492">9884343492</a></p>
+            <p style="margin-top: 10px;">Email: <a href="mailto:sesh@digify.media">sesh@digify.media</a></p>
+        </div>
+        <p style="margin-top: 30px; font-size: 1.2em;">Let's build your technical advantage. Your <strong>full-stack
+                partner</strong> awaits.</p>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2025 DigiFy.media. All rights reserved. | Built by Sesh</p>
+    </footer>
+
+</body>
+
+</html>
